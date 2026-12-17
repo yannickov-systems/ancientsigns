@@ -22,8 +22,12 @@ type Entry struct {
 	Meaning string
 }
 
-// application holds the dependencies shared by all HTTP handlers.
+// application holds the things every handler needs.
 type application struct {
-	db   *sql.DB
-	page *template.Template
+	logger        *slog.Logger
+	lists         *models.ListModel
+	entries       *models.EntryModel
+	progress      *models.ProgressModel
+	scheduler     study.Scheduler // the study model (see internal/study)
+	templateCache map[string]*template.Template
 }
