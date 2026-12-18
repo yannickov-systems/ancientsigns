@@ -15,13 +15,6 @@ import (
 	_ "github.com/go-sql-driver/mysql" // registers the MySQL driver
 )
 
-// Entry is one row of the dictionary.
-type Entry struct {
-	ID      int
-	Sign    string
-	Meaning string
-}
-
 // application holds the things every handler needs.
 type application struct {
 	logger        *slog.Logger
